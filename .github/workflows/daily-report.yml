@@ -97,7 +97,7 @@ jobs:
       # そのため pages.yml は on: push ではなく workflow_run で本ワークフローの完了を直接受けて起動する。
       - id: subscription
         if: steps.check.outputs.needed == 'true'
-        uses: anthropics/claude-code-action@d70510b174a1244958df0b03166a54912811f3e6 # v1.0.264
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
         continue-on-error: true
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -112,7 +112,7 @@ jobs:
       # どちらを使うかを決めるのは Claude Code 側。期限切れのトークンが残っている限りそちらが選ばれ、
       # API キーへは落ちてこない。だから「失敗したら実行し直す」という形にしている。
       - if: steps.subscription.outcome == 'failure'
-        uses: anthropics/claude-code-action@d70510b174a1244958df0b03166a54912811f3e6 # v1.0.264
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: ${{ env.PROMPT }}
