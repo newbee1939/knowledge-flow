@@ -23,7 +23,9 @@ const newPeriods = periods.filter(
 	{
 		newPeriods.map((period) => (
 			<a class="latest summary" href={withBase(`periods/${period.id}/`)}>
-				<span class="latest-label">Summary</span>
+				<span class="latest-label">
+					{period.id.endsWith('-outlook') ? 'Outlook' : 'Summary'}
+				</span>
 				<span class="latest-title">{getPeriodLabel(period.id)}</span>
 				<span class="latest-note">{period.data.title}</span>
 			</a>

@@ -38,20 +38,20 @@ export async function getPosts() {
 }
 
 /**
- * 月・年のまとめ記事を返す（期間の新しい順）。
+ * 月・年のまとめ記事と、年の展望を返す（期間の新しい順）。
  *
- * **id が期間キー（`YYYY-MM` / `YYYY`）でなければビルドを止める。** id はそのまま URL になり、
+ * **id が期間キー（`YYYY-MM` / `YYYY`）か `YYYY-outlook` でなければビルドを止める。** id はそのまま URL になり、
  * 年表の年・月ラベルからのリンク先の照合キーにもなる。ずれていても表示は静かにリンク無しへ
  * 戻るだけで、書いたのにどこからも辿れない記事ができてしまう。
  */
 export async function getPeriods() {
 	const periods = await getCollection('periods');
 
-	const invalid = periods.find((period) => !/^\d{4}(-\d{2})?$/.test(period.id));
+	const invalid = periods.find((period) => !/^\d{4}(-\d{2}|-outlook)?$/.test(period.id));
 	if (invalid) {
 		throw new Error(
 			`まとめ記事 ${invalid.id} のファイル名が期間キーになっていません。\n` +
-				'  - docs/blog/periods/ のファイル名は 2026-08.md（月）または 2026.md（年）にしてください。',
+				'  - docs/blog/periods/ のファイル名は 2026-08.md（月）、2026.md（年）、2027-outlook.md（展望）のいずれかにしてください。',
 		);
 	}
 
