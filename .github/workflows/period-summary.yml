@@ -1,7 +1,7 @@
 name: Period Summary
 
-# 毎月 1 日に /period-summary Skill を実行し、前月（1 月なら前年も）のひとことタイトルを
-# docs/blog/summaries.json へ書いて main へ push する。
+# 毎月 1 日に /period-summary Skill を実行し、前月（1 月なら前年と、今年の展望も）を
+# docs/blog/ へ書いて main へ push する。
 # トークンの扱い・push が pages.yml を直接起動できない事情は daily-report.yml のコメントを参照。
 on:
   schedule:
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   period-summary:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60 # 1 月は月・年・展望の 3 本を書く
     env:
       TZ: Asia/Tokyo # 「前月」を JST で確定させる
       # 指示は下の 2 ステップで共有する（daily-report.yml と同じ理由）

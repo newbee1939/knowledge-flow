@@ -21,7 +21,7 @@ npm run build    # 型チェック → ビルド
 ```
 docs/                  記事（データ）
 ├── blog/posts/        日次レポート        … AI が毎日書く
-├── blog/periods/      月・年のまとめ      … AI が月初に書く
+├── blog/periods/      月・年のまとめと展望 … AI が月初に書く
 ├── blog/summaries.json  月・年のひとことタイトル … 同上
 └── tips/              用語の解説          … 運営者が書く
 src/                   サイト（コード）    … 人が書く

@@ -16,20 +16,19 @@ interface Props {
 
 const { items, category, periodIds = [] } = Astro.props;
 
-const getPeriodHref = (year: number, month?: number) => {
-	const key = getPeriodKey({ year, month });
-	return periodIds.includes(key) ? withBase(`periods/${key}/`) : undefined;
-};
+const getPeriodHref = (id: string) =>
+	periodIds.includes(id) ? withBase(`periods/${id}/`) : undefined;
 
 // ひとことタイトルはテンプレートで引かず、ここで畳んでおく（同じ呼び出しを 2 度書かない）
 const timeline = buildTimeline(items).map((year) => ({
 	...year,
 	title: getPeriodTitle({ year: year.year, category }),
-	href: getPeriodHref(year.year),
+	// 年のまとめは翌年 1 月に書かれる。それまでは展望へリンクする
+	href: getPeriodHref(getPeriodKey({ year: year.year })) ?? getPeriodHref(`${year.year}-outlook`),
 	months: year.months.map((month) => ({
 		...month,
 		title: getPeriodTitle({ year: year.year, month: month.month, category }),
-		href: getPeriodHref(year.year, month.month),
+		href: getPeriodHref(getPeriodKey({ year: year.year, month: month.month })),
 	})),
 }));
 ---

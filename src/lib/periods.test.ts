@@ -21,4 +21,8 @@ describe('getPeriodLabel', () => {
 	it('年はそのまま', () => {
 		expect(getPeriodLabel('2026')).toBe('2026年まとめ');
 	});
+
+	it('展望は「まとめ」と呼ばない', () => {
+		expect(getPeriodLabel('2027-outlook')).toBe('2027年の展望');
+	});
 });
