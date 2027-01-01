@@ -106,6 +106,9 @@ const timeline = buildTimeline(items).map((year) => ({
 
 	/* 隣のひとことタイトル（ただの文字）と見分けられるよう、数字のラベルと違って常に下線を出す */
 	.year-label .outlook-link {
+		/* 下線の下端を年の数字の下端に揃える（下線の位置 0.25em + 太さ 1px ぶん持ち上げる） */
+		position: relative;
+		top: calc(-0.25em - 1px);
 		flex: none;
 		color: var(--color-text-muted);
 		font-family: var(--font-sans);
