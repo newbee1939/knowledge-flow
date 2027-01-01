@@ -23,8 +23,9 @@ const getPeriodHref = (id: string) =>
 const timeline = buildTimeline(items).map((year) => ({
 	...year,
 	title: getPeriodTitle({ year: year.year, category }),
-	// 年のまとめは翌年 1 月に書かれる。それまでは展望へリンクする
-	href: getPeriodHref(getPeriodKey({ year: year.year })) ?? getPeriodHref(`${year.year}-outlook`),
+	href: getPeriodHref(getPeriodKey({ year: year.year })),
+	// 年のまとめとは別のリンクにする。同じ場所に置くと、まとめが書かれた時点で展望へ辿れなくなる
+	outlookHref: getPeriodHref(`${year.year}-outlook`),
 	months: year.months.map((month) => ({
 		...month,
 		title: getPeriodTitle({ year: year.year, month: month.month, category }),
@@ -34,11 +35,16 @@ const timeline = buildTimeline(items).map((year) => ({
 ---
 
 {
-	timeline.map(({ year, title: yearTitle, href: yearHref, months }) => (
+	timeline.map(({ year, title: yearTitle, href: yearHref, outlookHref, months }) => (
 		<section class="year">
 			<h2 class="year-label">
 				{yearHref ? <a href={yearHref}>{year}</a> : year}
 				{yearTitle && <span class="period-title">{yearTitle}</span>}
+				{outlookHref && (
+					<a class="outlook-link" href={outlookHref}>
+						展望
+					</a>
+				)}
 			</h2>
 			{months.map(({ month, title: monthTitle, href: monthHref, entries }) => (
 				<section class="month">
@@ -96,6 +102,23 @@ const timeline = buildTimeline(items).map((year) => ({
 		text-decoration: underline;
 		text-underline-offset: 0.25em;
 		text-decoration-thickness: 1px;
+	}
+
+	/* 隣のひとことタイトル（ただの文字）と見分けられるよう、数字のラベルと違って常に下線を出す */
+	.year-label .outlook-link {
+		flex: none;
+		color: var(--color-text-muted);
+		font-family: var(--font-sans);
+		font-size: var(--text-sm);
+		font-weight: 400;
+		letter-spacing: 0;
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+		text-decoration-thickness: 1px;
+	}
+
+	.year-label .outlook-link:hover {
+		color: var(--color-accent);
 	}
 
 	.month {
